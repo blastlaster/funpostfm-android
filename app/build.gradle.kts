@@ -12,8 +12,8 @@ android {
         applicationId = "org.neocities.esfores.funpostfm"
         minSdk = 21
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.3.1"
     }
 
     // Release signing comes from the environment (GitHub secrets), never from the repo.

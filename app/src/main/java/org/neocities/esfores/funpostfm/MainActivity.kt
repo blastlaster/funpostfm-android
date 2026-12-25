@@ -129,7 +129,10 @@ class MainActivity : ComponentActivity() {
         votes = App.votes(this)
         look = LOOKS.firstOrNull { it.id == App.theme(this) } ?: LOOKS[0]
         bars()
-        playWhenConnected = intent?.getBooleanExtra(EXTRA_PLAY, false) == true
+        // "Tap to listen" plays once. Android hands the same intent back when it rebuilds this
+        // screen or reopens it from recents; playing again then would restart a running stream.
+        playWhenConnected = savedInstanceState == null && intent?.getBooleanExtra(EXTRA_PLAY, false) == true &&
+            intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0
         if (alerts) askForNotifications()
 
         // Fresh station info every 30 s while the app is on screen; a look for a new version now and then.
